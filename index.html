@@ -642,7 +642,23 @@ window.CONTENT = {
   function snow() { cancelAnimationFrame(raf); g.clearRect(0, 0, W, H); if (!calm.matches && !document.hidden) raf = requestAnimationFrame(frame); }
   addEventListener("resize", size); document.addEventListener("visibilitychange", snow); size(); snow();
 })();
+<script>
+(function () {
+  var box = document.getElementById('theatre');
+  box.innerHTML = '<div class="marquee"><div class="screen"><video controls playsinline preload="metadata" src="video.mp4"></video></div></div><p id="vmsg"></p>';
+  var v = box.querySelector('video');
 
+  v.addEventListener('loadedmetadata', function () {
+    if (v.videoWidth) box.style.setProperty('--ratio', v.videoWidth / v.videoHeight);
+  });
+  v.addEventListener('play', function () {
+    if (window.Sound && Sound.on) document.getElementById('musicBtn').click();
+  });
+  v.addEventListener('error', function () {
+    document.getElementById('vmsg').textContent = 'المتصفح مش قادر يفتح video.mp4، كود الخطأ: ' + v.error.code;
+  });
+})();
+</script>
 </script>
 </body>
 </html>
